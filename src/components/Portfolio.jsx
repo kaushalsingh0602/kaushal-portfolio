@@ -10,7 +10,7 @@ import project9 from "../assets/project9.png";
 import project10 from "../assets/project10.png";
 import project11 from "../assets/project11.png";
 import project12 from "../assets/project12.jpg";
-import projectSuryoday from "../assets/suryoday-website-cover.webp";
+import projectSuryoday from "../assets/suryoday-website-cover.png";
 import { AiOutlineGithub, AiOutlineLink } from "react-icons/ai";
 import Reveal from "./Reveal";
 
