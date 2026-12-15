@@ -1,80 +1,51 @@
-// import React from "react"
 import {
-  DiHtml5,
-  DiCss3,
-  DiSass,
-  DiBootstrap,
-  DiJavascript1,
-  DiReact,
-  DiNodejsSmall,
-  DiMongodb,
-  DiGithubBadge,
-  DiMysql,
-
-} from "react-icons/di"
-import Reveal from "./Reveal"
-import { SiExpress, SiNextdotjs, } from "react-icons/si"
-import { FaReact } from "react-icons/fa6"
-
-
+  DiHtml5, DiCss3, DiSass, DiBootstrap, DiJavascript1, DiReact,
+  DiNodejsSmall, DiMongodb, DiGithubBadge, DiMysql,
+} from "react-icons/di";
+import Reveal from "./Reveal";
+import { SiExpress, SiNextdotjs, SiTypescript, SiPostgresql, SiAmazonaws, SiFirebase, SiRedux } from "react-icons/si";
+import { FaReact } from "react-icons/fa6";
 
 const skills = [
-    {
-      category: 'Frontend',
-      technologies: [
-        { name: 'HTML', icon: <DiHtml5 className='text-orange-600' /> },
-        { name: 'CSS', icon: <DiCss3 className='text-blue-600' /> },
-        { name: 'Sass', icon: <DiSass className='text-pink-600' /> },
-        { name: 'Bootstrap', icon: <DiBootstrap className='text-purple-600' /> },
-        { name: 'JavaScript', icon: <DiJavascript1 className='text-yellow-500' /> },
-        { name: 'React', icon: <DiReact className='text-blue-500' /> },
-      ],
-    },
-    {
-      category: 'Fullstack',
-      technologies: [
-        { name: 'Node Js', icon: <DiNodejsSmall className='text-green-500' /> },
-        { name: 'MongoDB', icon: <DiMongodb className='text-green-600' /> },
-        { name: 'React', icon: <DiReact className='text-blue-500' /> },
-        { name: 'GitHub', icon: <DiGithubBadge className='text-gray-600' /> },
-        { name: 'Next Js', icon: <SiNextdotjs className='text-gray-100' /> },
-        { name: 'Espress', icon: <SiExpress className='text-orange-500' /> },
-        { name: 'MySql', icon: <DiMysql className='text-blue-600'  /> },
-        { name: 'React Native', icon:<FaReact className='text-blue-500'/> },
-      ],
-    },
-  ]
+  { category: "Frontend", description: "Accessible, responsive user interfaces", technologies: [
+    { name: "React.js", icon: <DiReact /> }, { name: "Next.js", icon: <SiNextdotjs /> },
+    { name: "React Native", icon: <FaReact /> }, { name: "JavaScript", icon: <DiJavascript1 /> },
+    { name: "TypeScript", icon: <SiTypescript /> }, { name: "HTML & CSS", icon: <DiHtml5 /> },
+    { name: "Tailwind / Bootstrap", icon: <DiBootstrap /> }, { name: "Redux Toolkit", icon: <SiRedux /> },
+  ]},
+  { category: "Backend & APIs", description: "Reliable services and integrations", technologies: [
+    { name: "Node.js", icon: <DiNodejsSmall /> }, { name: "Express.js", icon: <SiExpress /> },
+    { name: "NestJS", icon: <DiNodejsSmall /> }, { name: "REST APIs", icon: <DiNodejsSmall /> },
+    { name: "JWT & Authentication", icon: <DiNodejsSmall /> }, { name: "Firebase", icon: <SiFirebase /> },
+  ]},
+  { category: "Data & Cloud", description: "Persistence, storage and delivery", technologies: [
+    { name: "MongoDB", icon: <DiMongodb /> }, { name: "MySQL", icon: <DiMysql /> },
+    { name: "PostgreSQL", icon: <SiPostgresql /> }, { name: "AWS S3", icon: <SiAmazonaws /> },
+    { name: "Git & GitHub", icon: <DiGithubBadge /> },
+  ]},
+];
 
-const Skills = () => {
-  return (
-    <div className="max-w-[650px] mx-auto flex flex-col justify-center px-4 text-gray-200 pb-8 md:py-12" id="skills">
-      
-        <Reveal>
-        <h2 className="text-3xl font-bold mb-4 text-center">Skills</h2>
-        <p className="text-center mb-8">
-            I worked on various frontend and fullstack projects. Check them <a href="#" className="underline">there</a>.
-        </p>
+const Skills = () => (
+  <section className="max-w-[1050px] mx-auto px-6 py-16 text-gray-200 scroll-mt-24" id="skills">
+    <Reveal>
+      <div className="text-center mb-10">
+        <p className="uppercase tracking-[0.25em] text-xs text-purple-300 mb-3">Capabilities</p>
+        <h2 className="text-3xl md:text-4xl font-bold mb-3">Technical <span className="text-purple-400">toolkit</span></h2>
+        <p className="text-gray-400 text-base">Tools I use to design, build and ship digital products.</p>
+      </div>
+      <div className="grid md:grid-cols-3 gap-5">
+        {skills.map((group) => <article key={group.category} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 hover:border-purple-500/50 transition">
+          <h3 className="text-xl font-semibold text-white mb-1">{group.category}</h3>
+          <p className="text-sm text-gray-500 mb-6">{group.description}</p>
+          <div className="grid grid-cols-2 gap-x-3 gap-y-4">
+            {group.technologies.map((tech) => <div key={tech.name} className="flex items-center gap-2 text-sm text-gray-300">
+              <span className="!text-purple-300 text-xl">{tech.icon}</span><span className="!text-gray-300">{tech.name}</span>
+            </div>)}
+          </div>
+        </article>)}
+      </div>
+    </Reveal>
+  </section>
+);
 
-        <div className="flex flex-col md:flex-row justify-center space-y-8 md:space-y-0 md:space-x-8
-                        ">
-            {skills.map((skill, index) => (
-                <div key={index} className="border border-purple-900 p-6 rounded-lg bg-purple-900/20 shadow-lg 
-                                w-full md:w-1/2">
-                    <h3 className="text-xl font-bold mb-4 text-center">{skill.category}</h3>
-                    <div className="grid grid-cols-2 gap-4">
-                        {skill.technologies.map((tech, idx) => (
-                            <div key={idx} className="flex items-center space-x-2">
-                                <span className="text-2xl">{tech.icon}</span>
-                                <span>{tech.name}</span>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            ))}
-        </div>
-        </Reveal>
-    </div>
-  )
-}
-
-export default Skills
+export default Skills;
