@@ -3,9 +3,9 @@ import hero2 from "../assets/hero 2.png";
 import { motion } from "framer-motion";
 
 const highlights = [
-  { value: "2024", label: "B.Tech · Computer Science" },
-  { value: "FinTech", label: "Financial services domain" },
-  { value: "Web + Mobile", label: "Product development" },
+  { value: "2+ years", label: "Full-stack development" },
+  { value: "40×", label: "Customer acquisition impact" },
+  { value: "8.47 / 10", label: "B.Tech CGPA" },
 ];
 
 const About = () => (
@@ -18,10 +18,13 @@ const About = () => (
           <p className="uppercase tracking-[0.25em] text-xs text-purple-300 mb-3">A little about me</p>
           <h2 className="text-3xl md:text-4xl font-bold text-gray-100 mb-6">Engineering products with <span className="text-purple-400">purpose.</span></h2>
           <p className="text-base md:text-lg leading-8 mb-5">
-            I’m a software developer with a B.Tech in Computer Science and Engineering from Haldia Institute of Technology. My work spans frontend experiences, backend services and mobile applications, with a particular interest in financial technology and products that solve real customer problems.
+            I’m a full-stack developer with 2+ years of experience building production FinTech and banking applications. My work spans React.js, React Native, Node.js, Express.js and MySQL, with a focus on reliable APIs, customer-facing workflows and practical product delivery.
           </p>
-          <p className="text-base md:text-lg leading-8 mb-8">
-            In my current role as Deputy Manager at Suryoday Small Finance Bank, I contribute to digital product development for banking workflows. Previously, I worked across fintech platforms and food-delivery products, building APIs, integrating services and delivering responsive interfaces.
+          <p className="text-base md:text-lg leading-8 mb-5">
+            At Suryoday Small Finance Bank, I build digital solutions for the MSME lending business, including a customer-acquisition SDK, credit approval and lead-generation portals, and a management reporting dashboard. I enjoy taking ideas from database design and API development through to polished web and mobile experiences.
+          </p>
+          <p className="text-sm text-gray-400 leading-7 mb-8">
+            B.Tech, Computer Science and Engineering · Haldia Institute of Technology · 2020–2024
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {highlights.map((item) => <div key={item.value} className="rounded-xl border border-white/10 bg-white/5 p-4">
