@@ -34,7 +34,7 @@ const Hero = () => (
         <div className="flex flex-wrap items-center gap-4">
           <motion.a
             whileHover={{ scale: 1.04 }}
-            href="https://drive.google.com/file/d/15V5V81-8SrrfxuNLCL_7v1sFew-iJ3FO/view?usp=sharing"
+            href="https://drive.google.com/file/d/1kZVZ7MwYnCqZbLGxZxmgG6MNzOvWjGzH/view?usp=drive_link"
             target="_blank" rel="noreferrer"
             className="font-semibold text-white px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 transition"
           >View résumé</motion.a>
