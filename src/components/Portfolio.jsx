@@ -53,7 +53,6 @@ const projects = [
     stack: ["React", "Node.js", "Express.js", "MongoDB", "JWT"],
     image: project7,
     github: "https://github.com/kaushalsingh0602/video-strumming-",
-    live: "https://github.com/kaushalsingh0602/client",
   },
   {
     title: "CRM Backend",
