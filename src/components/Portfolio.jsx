@@ -10,18 +10,22 @@ import project9 from "../assets/project9.png";
 import project10 from "../assets/project10.png";
 import project11 from "../assets/project11.png";
 import project12 from "../assets/project12.jpg";
+import projectSuryoday from "../assets/suryoday-website-cover.webp";
 import { AiOutlineGithub, AiOutlineLink } from "react-icons/ai";
 import Reveal from "./Reveal";
 
 const projects = [
   {
-    title: "Suryoday Small Finance Bank — MSME Lending Platform",
-    category: "FinTech / Banking · Production systems",
-    description: "Built and integrated a React Native loan application SDK into the bank’s MSME lending journey. Also developed internal portals for credit approvals, lead generation, and turnaround-time reporting. The SDK integration contributed to a 40× increase in customer acquisition.",
-    stack: ["React Native", "React.js", "Node.js", "Express.js", "MySQL"],
-    brand: "Suryoday",
+    title: "Suryoday Small Finance Bank Website",
+    category: "Corporate website · Production",
+    description: "Developed the complete corporate website for Suryoday Small Finance Bank. This project showcases the bank’s public-facing digital experience, including its customer-facing pages for banking products, services, and information—not just the MSME lending flow.",
+    stack: ["Corporate Website", "Responsive Web Design", "Banking"],
+    image: projectSuryoday,
+    imageAspectClass: "aspect-[2.16/1]",
+    imageFit: "object-contain",
+    imageBackground: "bg-white",
     live: "https://suryoday.bank.in/",
-    liveLabel: "Visit bank website",
+    liveLabel: "Visit live website",
   },
   {
     title: "Fliker — Food & Grocery Delivery",
@@ -134,9 +138,9 @@ const Portfolio = () => {
         <div className="grid md:grid-cols-2 gap-6">
           {visibleProjects.map((project) => (
             <article key={project.title} className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] hover:border-purple-500/40 transition group">
-              <div className="aspect-[16/9] overflow-hidden bg-gray-900">
+              <div className={`${project.imageAspectClass || "aspect-[16/9]"} overflow-hidden ${project.imageBackground || "bg-gray-900"}`}>
                 {project.image ? (
-                  <img src={project.image} alt={project.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" />
+                  <img src={project.image} alt={project.title} loading="lazy" className={`w-full h-full ${project.imageFit || "object-cover"} group-hover:scale-[1.03] transition duration-500`} />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-950 via-slate-900 to-purple-950">
                     <div className="text-center px-6">
