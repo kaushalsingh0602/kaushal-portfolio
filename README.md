@@ -1,18 +1,18 @@
-# Kaushal Singh — Full-stack Software Developer
+# Kaushal Singh — Full-stack Developer | FinTech & Banking
 
 A responsive developer portfolio built with React, Vite, Tailwind CSS and Framer Motion.
 
 ## Professional profile
 
-Software developer with a B.Tech in Computer Science and Engineering from Haldia Institute of Technology. Experience across web and mobile application development, backend APIs, cloud integrations and financial technology products.
+Full-stack developer with 2+ years of experience building production FinTech and banking applications for a scheduled bank’s MSME lending business. Experienced in web and mobile development, SDK development, REST API design, performance optimization and end-to-end product delivery.
 
 ## Technology stack
 
-- **Frontend:** React.js, Next.js, React Native, JavaScript, TypeScript, Tailwind CSS
-- **Backend:** Node.js, Express.js, NestJS, REST APIs
-- **Databases:** MongoDB, MySQL, PostgreSQL
-- **Cloud & integrations:** AWS S3, Firebase, OpenAI API
-- **Tools:** Git, GitHub, Redux Toolkit
+- **Languages:** JavaScript (ES6+), TypeScript, C++, HTML5, CSS3
+- **Frontend:** React.js, React Native, Next.js, Redux, Context API, Bootstrap
+- **Backend:** Node.js, Express.js, RESTful APIs, JWT Authentication, SDK Development
+- **Databases:** MySQL, MongoDB
+- **Tools & integrations:** Git, GitHub, VS Code, Android Studio, Firebase, AWS, Redis, Kafka, Payment Gateway Integration, Google Maps API
 
 ## Run locally
 
