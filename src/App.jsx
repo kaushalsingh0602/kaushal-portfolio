@@ -11,15 +11,17 @@ import About from "./components/About";
 export default function App() {
   return (
     <>
-      <Navbar/>
-      <Hero/>
-      <About />
-      <Skills/>
-      <Portfolio/>
-      <Experience/>
-      <Certification/>
-      <Contact/>
-      <Footer/>
+      <Navbar />
+      <main>
+        <Hero />
+        <About />
+        <Skills />
+        <Portfolio />
+        <Experience />
+        <Certification />
+        <Contact />
+      </main>
+      <Footer />
     </>
-  )
+  );
 }

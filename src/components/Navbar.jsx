@@ -1,78 +1,38 @@
-import  { useState } from 'react'
-import { AiOutlineMenu, AiOutlineClose } from 'react-icons/ai'
-import { Link } from 'react-scroll'
-import { motion } from 'framer-motion'
+import { useState } from "react";
+import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
+import { Link } from "react-scroll";
+import { motion, AnimatePresence } from "framer-motion";
+
+const links = [
+  ["About", "aboutme"], ["Skills", "skills"], ["Projects", "portfolio"],
+  ["Experience", "experience"], ["Certifications", "certification"], ["Contact", "contact"],
+];
 
 const Navbar = () => {
-    const [nav, setNav] = useState(false)
-
-    const toggleNav = () => {
-        setNav(!nav)
-    }
-
-    const closeNav = () => {
-        setNav(false)
-    }
-
-    const menuVariants = {
-        open: {
-            x: 0,
-            transition: {
-            stiffness: 20,
-            damping: 15
-            }
-        },
-        closed: {
-            x: '-100%',
-            transition: {
-            stiffness: 20,
-            damping: 15
-            }
-        }
-    }
+  const [nav, setNav] = useState(false);
+  const closeNav = () => setNav(false);
+  const NavLink = ({ label, to, onClick }) => (
+    <Link to={to} onClick={onClick} smooth offset={-80} duration={500} className="cursor-pointer hover:text-purple-300 transition">{label}</Link>
+  );
 
   return (
-    <div className='fixed top-0 left-0 w-full bg-opacity-70 backdrop-blur-md z-50'>
-        <div className='max-w-[1300px] mx-auto  flex justify-between text-gray-200
-        text-xl items-center px-12 h-20'>
-
-            <a href="#">K.Singh</a>
-
-            <ul className='hidden md:flex gap-12 z-10 cursor-pointer'>
-                <li><Link to="aboutme" smooth={true} offset={50} duration={500}>About</Link></li>
-                <li><Link to="skills" smooth={true} offset={50} duration={500}>Skills</Link></li>
-                <li><Link to="portfolio" smooth={true} offset={50} duration={500}>Projects</Link></li>
-                <li><Link to="certification" smooth={true} offset={50} duration={500}>Certifaction</Link></li>
-                <li><Link to="contact" smooth={true} offset={50} duration={500}>Contact</Link></li>
-                
-            </ul>
-
-            <div onClick={toggleNav} className='md:hidden z-50 text-gray-200'>
-                {nav ? <AiOutlineClose size={30} /> : <AiOutlineMenu size={30} />}
-            </div>
-
-            <motion.div
-            initial={false}
-            animate={nav ? 'open' : 'closed'}
-            variants={menuVariants}
-            className='fixed left-0 top-0 w-full min-h-screen bg-gray-900 z-40'
-            >
-                <ul className='font-semibold text-4xl space-y-8 mt-24 text-center'>
-                    <li><Link to="aboutme" onClick={closeNav} smooth={true} offset={50} duration={500}>About</Link></li>
-                    <li><Link to="skills" onClick={closeNav} smooth={true} offset={50} duration={500}>Skills</Link></li>
-                    <li><Link to="portfolio" onClick={closeNav} smooth={true} offset={50} duration={500}>Portfolio</Link></li>
-                    <li><Link to="contact" onClick={closeNav} smooth={true} offset={50} duration={500}>Contact</Link></li>
-                    <li><Link to="certification" onClick={closeNav} smooth={true} offset={50} duration={500}>Certifaction</Link></li>
-                </ul>
-
-
-            </motion.div>
-
-
-
+    <header className="fixed top-0 left-0 w-full bg-[#120b1c]/85 backdrop-blur-xl border-b border-white/5 z-50">
+      <nav className="max-w-[1250px] mx-auto flex justify-between items-center px-6 md:px-10 h-20 text-gray-200">
+        <a href="#home" className="font-bold tracking-tight text-xl">Kaushal<span className="text-purple-400">.</span></a>
+        <div className="hidden md:flex items-center gap-7 text-sm">
+          {links.map(([label, to]) => <NavLink key={to} label={label} to={to} />)}
         </div>
-    </div>
-  )
-}
+        <button type="button" aria-label={nav ? "Close navigation" : "Open navigation"} aria-expanded={nav} onClick={() => setNav(!nav)} className="md:hidden text-2xl z-[60]">
+          {nav ? <AiOutlineClose /> : <AiOutlineMenu />}
+        </button>
+        <AnimatePresence>
+          {nav && <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="absolute top-20 left-0 w-full bg-[#120b1c] border-b border-white/10 p-8 md:hidden">
+            <div className="flex flex-col items-center gap-6 text-lg">{links.map(([label, to]) => <NavLink key={to} label={label} to={to} onClick={closeNav} />)}</div>
+          </motion.div>}
+        </AnimatePresence>
+      </nav>
+    </header>
+  );
+};
 
-export default Navbar
+export default Navbar;
