@@ -1,46 +1,48 @@
 import {
-  DiHtml5, DiCss3, DiSass, DiBootstrap, DiJavascript1, DiReact,
+  DiHtml5, DiCss3, DiBootstrap, DiJavascript1, DiReact,
   DiNodejsSmall, DiMongodb, DiGithubBadge, DiMysql,
 } from "react-icons/di";
 import Reveal from "./Reveal";
-import { SiExpress, SiNextdotjs, SiTypescript, SiPostgresql, SiAmazonaws, SiFirebase, SiRedux } from "react-icons/si";
+import { SiExpress, SiNextdotjs, SiTypescript } from "react-icons/si";
 import { FaReact } from "react-icons/fa6";
 
-const skills = [
-  { category: "Frontend", description: "Accessible, responsive user interfaces", technologies: [
-    { name: "React.js", icon: <DiReact /> }, { name: "Next.js", icon: <SiNextdotjs /> },
-    { name: "React Native", icon: <FaReact /> }, { name: "JavaScript", icon: <DiJavascript1 /> },
-    { name: "TypeScript", icon: <SiTypescript /> }, { name: "HTML & CSS", icon: <DiHtml5 /> },
-    { name: "Tailwind / Bootstrap", icon: <DiBootstrap /> }, { name: "Redux Toolkit", icon: <SiRedux /> },
-  ]},
-  { category: "Backend & APIs", description: "Reliable services and integrations", technologies: [
-    { name: "Node.js", icon: <DiNodejsSmall /> }, { name: "Express.js", icon: <SiExpress /> },
-    { name: "NestJS", icon: <DiNodejsSmall /> }, { name: "REST APIs", icon: <DiNodejsSmall /> },
-    { name: "JWT & Authentication", icon: <DiNodejsSmall /> }, { name: "Firebase", icon: <SiFirebase /> },
-  ]},
-  { category: "Data & Cloud", description: "Persistence, storage and delivery", technologies: [
-    { name: "MongoDB", icon: <DiMongodb /> }, { name: "MySQL", icon: <DiMysql /> },
-    { name: "PostgreSQL", icon: <SiPostgresql /> }, { name: "AWS S3", icon: <SiAmazonaws /> },
-    { name: "Git & GitHub", icon: <DiGithubBadge /> },
-  ]},
+const groups = [
+  {
+    category: "Frontend & Mobile",
+    description: "Responsive web and cross-platform application development",
+    technologies: ["React.js", "React Native", "Next.js", "JavaScript (ES6+)", "TypeScript", "Redux", "Context API", "Bootstrap", "HTML5", "CSS3"],
+    icons: [<DiReact />, <FaReact />, <SiNextdotjs />, <DiJavascript1 />, <SiTypescript />, <DiReact />, <DiReact />, <DiBootstrap />, <DiHtml5 />, <DiCss3 />],
+  },
+  {
+    category: "Backend & APIs",
+    description: "Service development, integrations and application security",
+    technologies: ["Node.js", "Express.js", "RESTful APIs", "JWT Authentication", "SDK Development", "Payment Gateway Integration"],
+    icons: [<DiNodejsSmall />, <SiExpress />, <DiNodejsSmall />, <DiNodejsSmall />, <DiNodejsSmall />, <DiNodejsSmall />],
+  },
+  {
+    category: "Data, Cloud & Tools",
+    description: "Data persistence, infrastructure and third-party services",
+    technologies: ["MySQL", "MongoDB", "AWS", "Firebase", "Redis", "Kafka", "Google Maps API", "Git & GitHub", "Android Studio"],
+    icons: [<DiMysql />, <DiMongodb />, <DiNodejsSmall />, <DiNodejsSmall />, <DiNodejsSmall />, <DiNodejsSmall />, <DiNodejsSmall />, <DiGithubBadge />, <DiNodejsSmall />],
+  },
 ];
 
 const Skills = () => (
-  <section className="max-w-[1050px] mx-auto px-6 py-16 text-gray-200 scroll-mt-24" id="skills">
+  <section className="max-w-[1100px] mx-auto px-6 py-16 text-gray-200 scroll-mt-24" id="skills">
     <Reveal>
       <div className="text-center mb-10">
         <p className="uppercase tracking-[0.25em] text-xs text-purple-300 mb-3">Capabilities</p>
         <h2 className="text-3xl md:text-4xl font-bold mb-3">Technical <span className="text-purple-400">toolkit</span></h2>
-        <p className="text-gray-400 text-base">Tools I use to design, build and ship digital products.</p>
+        <p className="text-gray-400 text-base">A practical stack for building and integrating digital products.</p>
       </div>
       <div className="grid md:grid-cols-3 gap-5">
-        {skills.map((group) => <article key={group.category} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 hover:border-purple-500/50 transition">
+        {groups.map((group) => <article key={group.category} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 hover:border-purple-500/50 transition">
           <h3 className="text-xl font-semibold text-white mb-1">{group.category}</h3>
           <p className="text-sm text-gray-500 mb-6">{group.description}</p>
-          <div className="grid grid-cols-2 gap-x-3 gap-y-4">
-            {group.technologies.map((tech) => <div key={tech.name} className="flex items-center gap-2 text-sm text-gray-300">
-              <span className="!text-purple-300 text-xl">{tech.icon}</span><span className="!text-gray-300">{tech.name}</span>
-            </div>)}
+          <div className="flex flex-wrap gap-2">
+            {group.technologies.map((tech, index) => <span key={tech} className="!text-gray-300 inline-flex items-center gap-2 text-xs bg-white/5 border border-white/10 rounded-full px-3 py-2">
+              <span className="!text-purple-300 text-base">{group.icons[index]}</span>{tech}
+            </span>)}
           </div>
         </article>)}
       </div>
