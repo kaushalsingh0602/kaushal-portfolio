@@ -15,6 +15,15 @@ import Reveal from "./Reveal";
 
 const projects = [
   {
+    title: "Suryoday Small Finance Bank — MSME Lending Platform",
+    category: "FinTech / Banking · Production systems",
+    description: "Built and integrated a React Native loan application SDK into the bank’s MSME lending journey. Also developed internal portals for credit approvals, lead generation, and turnaround-time reporting. The SDK integration contributed to a 40× increase in customer acquisition.",
+    stack: ["React Native", "React.js", "Node.js", "Express.js", "MySQL"],
+    brand: "Suryoday",
+    live: "https://suryoday.bank.in/",
+    liveLabel: "Visit bank website",
+  },
+  {
     title: "Fliker — Food & Grocery Delivery",
     category: "Production product",
     description: "Backend development for a food and grocery delivery platform. Worked with Node.js services, Firebase notifications, AWS RDS and S3 media storage to support customer, restaurant and delivery-partner experiences.",
@@ -126,7 +135,18 @@ const Portfolio = () => {
           {visibleProjects.map((project) => (
             <article key={project.title} className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] hover:border-purple-500/40 transition group">
               <div className="aspect-[16/9] overflow-hidden bg-gray-900">
-                <img src={project.image} alt={project.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" />
+                {project.image ? (
+                  <img src={project.image} alt={project.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-950 via-slate-900 to-purple-950">
+                    <div className="text-center px-6">
+                      <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-2xl font-bold tracking-tight text-white shadow-lg">S</div>
+                      <p className="text-2xl md:text-3xl font-semibold tracking-[0.16em] text-white">{project.brand}</p>
+                      <p className="mt-2 text-[10px] md:text-xs font-medium tracking-[0.28em] text-purple-200">SMALL FINANCE BANK</p>
+                      <p className="mt-5 text-xs uppercase tracking-[0.2em] text-white/60">Digital MSME Lending</p>
+                    </div>
+                  </div>
+                )}
               </div>
               <div className="p-6">
                 <p className="text-xs uppercase tracking-[0.18em] !text-purple-300 mb-2">{project.category}</p>
@@ -136,7 +156,7 @@ const Portfolio = () => {
                   {project.stack.map((tech) => <span key={tech} className="!text-gray-300 text-xs bg-white/5 border border-white/10 rounded-full px-3 py-1">{tech}</span>)}
                 </div>
                 <div className="flex gap-4 text-sm font-medium">
-                  {project.live && <a href={project.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-purple-300 hover:text-white transition">View product <AiOutlineLink /></a>}
+                  {project.live && <a href={project.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-purple-300 hover:text-white transition">{project.liveLabel || "View product"} <AiOutlineLink /></a>}
                   {project.github && <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-gray-300 hover:text-white transition">Source code <AiOutlineGithub /></a>}
                 </div>
               </div>
